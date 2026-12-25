@@ -28,6 +28,7 @@ export default withMermaid(defineConfig({
           text: '📅 每日学习',
           items: [
             { text: '索引', link: '/daily/' },
+            { text: '2026-12-25 · TCE/TAD 单节点滚动更新死锁与 OAM 对象模型', link: '/daily/2026-12-25' },
             { text: '2026-11-19 · tce dev 热更失效（fsevents 段错误 + CSP 拦截 HMR）', link: '/daily/2026-11-19' },
             { text: '2026-10-28 · 为什么需要 Pod（成组调度）+ 容器设计模式 + 知识库消重', link: '/daily/2026-10-28' },
             { text: '2026-10-19 · 云原生公开课「Kubernetes 核心概念」', link: '/daily/2026-10-19' },
@@ -102,6 +103,7 @@ export default withMermaid(defineConfig({
             { text: 'CNCF 全景图', link: '/topics/cloud-native/landscape' },
             { text: '容器技术（含 pause/init/sidecar）', link: '/topics/cloud-native/container' },
             { text: 'Dragonfly 镜像加速', link: '/topics/cloud-native/dragonfly' },
+            { text: 'TCE / TAD 应用模型（OAM）', link: '/topics/cloud-native/tce-tad' },
           ]
         },
         {

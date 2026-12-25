@@ -69,6 +69,7 @@ flowchart LR
 
 ---
 
+- **2026-12-25** [TCE / TAD：OAM 对象模型与单节点滚动更新死锁](/topics/cloud-native/tce-tad) —— Component CR、Config 组件/ConfigMap、required podAntiAffinity × RollingUpdate 排障
 - **2026-06-17** [K8s 11 个核心概念系统性学习](/topics/cloud-native/k8s/architecture/) —— 架构、Pod、Deployment、Service、Volume/PV-PVC、API、Label/Selector、Namespace 全覆盖
 - **2026-05-07** [TCE + qGPU 工作负载从 0 到跑通全流程](/topics/cloud-native/k8s/gpu/) —— NVML Unknown Error、qGPU 切片、namespace label、Pod 诊断、后台运行方案
 - **2026-05-07** [Pod 未就绪的三板斧诊断](/topics/cloud-native/k8s/pod/)

@@ -13,6 +13,7 @@
 | CNCF 生态有哪些项目、怎么选 | [CNCF 全景图](./landscape) |
 | K8s 架构、API、Pod、Deployment、Service、存储、网络、GPU | [Kubernetes](./k8s/) |
 | 大规模拉镜像被打爆、P2P 分发、懒加载 | [Dragonfly 镜像加速](./dragonfly) |
+| TCE/TAD 的 OAM 对象模型、Component CR、ConfigMap 挂载、单节点滚动更新死锁 | [TCE / TAD 应用模型](./tce-tad) |
 
 ## Kubernetes 子页速查
 

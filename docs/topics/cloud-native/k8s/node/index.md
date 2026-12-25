@@ -132,3 +132,13 @@ flowchart TD
 
 ---
 
+## TCE nodeops operating taint 自锁 <2026-12-25>
+
+**场景**：TCE 节点上出现 `nodeops.infra.tcs.io/operating:NoSchedule` 污点，Pod 无法调度；对应 NodeOperation 一直 Running。
+
+**根因**：节点修复任务只 tolerate master taint，不 tolerate 自己打上的 `operating` taint，导致修复 Job 卡住、taint 不释放。删除卡死的 NodeOperation 后 taint 会自动消失。
+
+完整案例见 [TCE / TAD 应用模型 · 单节点滚动更新死锁](/topics/cloud-native/tce-tad)。
+
+---
+

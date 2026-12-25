@@ -135,3 +135,15 @@ kubectl delete deployment nginx-deployment                                     #
 | `kubectl describe deployment nginx-deployment` | selector、image 版本、deployment-controller 的动作 |
 
 要点：**同一个对象换份 YAML 再 apply 就完成升级 / 扩容**，不用手工删旧建新——控制器按 spec 收敛。
+
+---
+
+## 单节点 required podAntiAffinity × RollingUpdate 死锁 <2026-12-25>
+
+**场景**：TCE/TAD 单节点应用更新镜像后，旧 Pod 仍 Running，新 Pod 一直 Pending；界面显示 `Ready: 1/1` 但 `Health: Pending`。
+
+**根因**：`replicas: 1` + `RollingUpdate maxSurge: 25% / maxUnavailable: 25%`（1 副本即先建 1 个新 Pod、暂不删旧 Pod）+ required `podAntiAffinity`（同 `kubernetes.io/hostname` 禁止两个同应用 Pod）= 单节点没有新 Pod 的位置。
+
+**解决**：长期把 required 反亲和改为 preferred，或单节点改用 `Recreate` / `maxUnavailable: 1`；临时可先删旧 Pod + 旧 RS 缩 0 + patch Deployment 为 `Recreate`。
+
+完整排查与 TCE/TAD 对象模型见 [TCE / TAD 应用模型](/topics/cloud-native/tce-tad)。
